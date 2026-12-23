@@ -1,0 +1,8 @@
+node_modules/
+*.log
+*.tgz
+*.zip
+.env*
+dsh.json
+pair*.json
+coverage/

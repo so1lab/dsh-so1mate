@@ -1,0 +1,42 @@
+{
+  "name": "dsh-so1mate",
+  "version": "0.3.0",
+  "private": true,
+  "displayName": "守一桌伴 · So1Mate",
+  "description": "在已关联的本机 DSH 会话与守一桌伴之间传递任务提醒、偏好选项、授权文字委派和确认后的修订。含安装与配对指引。",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "GUIDE.zh.md",
+    "cordis.patch.yml",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/so1lab/dsh-so1mate.git"
+  },
+  "homepage": "https://github.com/so1lab/dsh-so1mate#readme",
+  "bugs": {
+    "url": "https://github.com/so1lab/dsh-so1mate/issues"
+  }
+}
