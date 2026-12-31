@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "守一桌伴 · So1Mate 3D 桌宠",
-    "description": "在 Windows x64 桌面和 3D 角色聊天。首次启用引导安装，授权后可用 DSH 默认模型和网页查询。支持系统中文声音与可选 Qwen 声线。"
+    "description": "在 Windows x64 桌面和 3D 角色聊天。首次启用引导安装，授权后使用 DSH 默认模型和网页查询。桌宠可单独更新、回退。"
   }
 }

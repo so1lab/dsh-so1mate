@@ -1,9 +1,9 @@
 {
   "name": "dsh-so1mate",
-  "version": "0.5.0",
+  "version": "0.6.1",
   "type": "module",
   "displayName": "守一桌伴 · So1Mate 3D 桌宠",
-  "description": "在 Windows x64 桌面和 3D 角色聊天。首次启用引导安装，授权后可用 DSH 默认模型和网页查询。支持系统中文声音与可选 Qwen 声线。",
+  "description": "在 Windows x64 桌面和 3D 角色聊天。首次启用引导安装，授权后使用 DSH 默认模型和网页查询。桌宠可单独更新、回退。",
   "main": "./src/index.mjs",
   "exports": {
     ".": "./src/index.mjs",
@@ -12,11 +12,14 @@
     "./locale/*.json": "./locale/*.json"
   },
   "files": [
-    "src",
-    "bin/So1MateSetup.exe",
-    "locale",
-    "icon.svg",
     "cordis.patch.yml",
+    "src/index.mjs",
+    "src/chat.mjs",
+    "src/desktop.mjs",
+    "bin/So1MateSetup.exe",
+    "locale/zh.json",
+    "locale/en.json",
+    "icon.svg",
     "README.md",
     "VOICE.md",
     "LICENSE",
@@ -40,9 +43,8 @@
     "chatVersion": 1,
     "toolsVersion": 1,
     "setup": {
-      "version": "0.5.0",
-      "sha256": "8c007e222cd6051c437551fa0b2b89344e08f3620d5c3b6d8cb2ad7792746ca4",
-      "build": "2ce99e04620832b6387954620cd24389443aec3a2c1e70bafd5a9bd3b44ba9ab"
+      "protocol": 1,
+      "sha256": "83ba60aca8320f0f6ee66c925cb37196fa9beae25b4da26109fe1c20a94ae413"
     }
   },
   "author": "so1lab",

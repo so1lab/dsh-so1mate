@@ -1,60 +1,53 @@
 # 守一桌伴 · So1Mate for DeepSeek Harness
 
-把正在用的 DSH 模型接到 Windows 桌面上的 3D 角色。聊一件今天的小事，看看她的表情和动作，或者让她帮你查一查周末的天气。桌宠使用自己的角色会话，不会带入你的工作聊天。
+在 Windows x64 桌面上和 3D 角色聊天，使用你在 DeepSeek Harness 中选好的模型。角色有独立会话，不读取你的工作聊天。插件 0.6.1 适配 DSH 桌面版 0.4.0-rc.2，插件与桌宠分别更新。
 
-**Windows x64 · DeepSeek Harness 桌面版 · 已验证 0.4.0-rc.2**
+## 下载 Windows 版
 
-## 在 DSH 中找到并安装守一
+- [DSH 插件 0.6.1](https://github.com/so1lab/dsh-so1mate/releases/download/v0.6.1/dsh-so1mate-0.6.1.tgz) · [DSH 版播放器 ZIP](https://github.com/so1lab/dsh-so1mate/releases/download/players-1.1.1/So1Mate-Desktop-1.1.1-win-x64.zip)
+- [独立版安装器](https://github.com/so1lab/dsh-so1mate/releases/download/windows-stable/So1MateSetup.exe) · [独立版播放器 ZIP](https://github.com/so1lab/dsh-so1mate/releases/download/players-1.1.1/So1Mate-Standalone-1.1.1-win-x64.zip)
+- [DSH 插件索引](https://raw.githubusercontent.com/so1lab/dsh-so1mate/main/index.json)
 
-**从「发现」安装**　启用实验性插件「自定义插件索引」。按提示重启后，在「插件 → 发现 → 添加索引源」中粘贴这一行。搜索「守一桌伴」或「So1Mate」，选择 0.5.0 安装并启用。[DSH 自定义插件索引说明](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/plugin-market.zh.md)
+联网安装只需上面的插件或安装器。离线安装另存[签名清单](https://github.com/so1lab/dsh-so1mate/releases/download/players-1.1.1/So1Mate-Windows.json)和对应播放器 ZIP 到同一文件夹，保留原文件名，在向导中选择本地清单。
 
-```text
-https://raw.githubusercontent.com/so1lab/dsh-so1mate/main/index.json
-```
+播放器 1.1.1。独立版安装器可在开始菜单添加「守一桌伴 · 独立版」和「守一桌伴 · 版本管理」。DSH 用户请选择插件入口。两个版本可以共用本地语音包，各自保留档案。运行包分开授权，详见各包许可证与署名。更新器核验发行清单和 ZIP 摘要。Windows 安装器没有 Authenticode 签名，请核对发布来源和校验值。
 
-**没有「发现」时**　在「插件 → 添加插件」粘贴下面一行，直接安装同一个版本。两种方式都需要能连接 GitHub 的 Git。
+已有 0.5.0 插件的用户请先退出桌宠，升级 **DSH 插件本身** 至 0.6.1。原 Git 索引用户可在发现页检查更新。若同名插件无法更新，保留原程序、档案和旧包，仅移除旧插件后再添加新版。重启 DSH，未出现引导可输入 `/so1mate setup`。`/so1mate update` 用于升级桌宠播放器，需先装上新插件。若提示已是当前版本，点「打开当前版本」继续。切换后在「AI 与连接」确认权限。
 
-```text
-git+https://github.com/so1lab/dsh-so1mate.git#4e8bb952878443987f0e25e449b8f1216f4ab3b2
-```
+## 第一次安装
 
-**不使用 Git 或遇到超时**　用浏览器[下载插件 .tgz](https://github.com/so1lab/dsh-so1mate/releases/download/v0.5.0/dsh-so1mate-0.5.0.tgz)，在「插件 → 添加插件」填这个文件的完整本地路径并安装。请保留原文件。有些网络下，直接把 GitHub 附件网址粘到 DSH 会超时。
+1. 在 DSH 桌面版的「插件 → 添加插件」中粘贴 dsh-so1mate-0.6.1.tgz 的完整本地路径或发行链接，安装并启用。按提示重启 DSH。请保留 TGZ 文件。旧办公插件与本插件同名，需先备份并移除旧插件。
+2. 首次启用时，插件会打开一次「守一桌伴 · DSH 轻量版」向导。联网安装请选择「在线安装」，核对版本、下载量和位置再确认。离线安装请先解压外层合集，保持签名清单 So1Mate-Windows.json 与播放器 ZIP 在同一目录，保留内部 ZIP。向导未找到清单时，选择本地安装并指定清单。关闭向导后不会反复弹出，需要时输入 **/so1mate setup**。
+3. 桌宠打开后，在「管理 → AI 与连接」确认启动、连接和对话权限。可选择仅对话、联网查询，或额外允许维护当前会话清单。已授权时下次启动 DSH 会自动打开对应的桌宠。手动退出后不会反复启动。
+4. 和角色打个招呼。需要朗读时，在「管理 → 能力与扩展 → 语音交互 → 语音输出」里试听电脑已有的中文系统声音。
 
-旧办公版也叫 `dsh-so1mate`，已装旧版时请先保留原包、移除旧插件，再安装新版。两版的授权各自独立。如果 DSH 提示重启，请完全退出再打开。
+### 已经在使用 0.5.0
 
-## 第一次见面
+先退出轻量版桌宠，再更新 DSH 插件。旧插件已弹过的欢迎窗口不会挡住新版向导。若没有看到向导，请在 DSH 输入 **/so1mate update**。原版自动安装的档案留在原处。若只保留了档案，向导可能会要求选择原版官方 ZIP 以便回退。手动解压版请从原版导出档案，再用新版档案管理导入，避免直接复制 Vault。
 
-1. 在首次出现的「安装守一桌伴」窗口点 **下载并打开桌宠**。约 256 MiB，预留 1.5 GB。安装程序从本项目的 GitHub Release 下载并核对 SHA-256，打开桌宠和管理页。关掉过窗口或没有看到时，在 DSH 输入 `/so1mate setup`。如果已有轻量版正在运行，请直接进行下一步。
-2. 在桌宠的「管理 → AI 与连接」核对本机 DSH，选择对话能力，点 **允许连接并对话**。右键桌宠可再次打开管理。只选「允许此 DSH 连接」仅授权启动与连接。默认允许网页搜索和读取，可以选「仅对话」。
-3. 在桌宠聊天框说「给我的薄荷取两个名字」，再问「你更喜欢第二个吗？」。需要 DSH 中已可用的默认模型。模型和搜索服务可能计费，安装和试听不调用模型。
+## 更新与回退
 
-[直接下载插件 .tgz](https://github.com/so1lab/dsh-so1mate/releases/download/v0.5.0/dsh-so1mate-0.5.0.tgz) · [桌宠 ZIP](https://github.com/so1lab/dsh-so1mate/releases/download/v0.5.0/So1Mate-Desktop-0.5.0-win-x64.zip) · [发行说明与校验值](https://github.com/so1lab/dsh-so1mate/releases/tag/v0.5.0)
+先退出轻量版桌宠，在 DSH 输入 **/so1mate update**，选择在线检查或本地安装，并确认目标版本。插件协议兼容时无需重装插件。打开当前版本可沿用该安装实例仍有效的授权。切换版本或更换插件后请重新确认权限。取消向导不会代为授权。若文件或版本与授权不符，插件不会自动打开旧版。
 
-如果下载慢，可把两个文件提前下载到本机。DSH 添加插件时填 `.tgz` 的完整路径，安装窗口中点「选择本地 ZIP」并选择原始压缩包。请保留本地安装来源。公司策略限制执行时请联系设备管理员。
+输入 **/so1mate rollback** 打开版本管理。回退到上一版时会恢复升级前的档案。选择「恢复新版」可重新打开回退前的档案。两个版本期间产生的新内容会分别保留，不会自动合并。
 
-## 让她开口
-
-在「管理 → 能力与扩展 → 语音交互 → 语音输出」先选 **Windows 系统声音 · 本机中文**，点「试听声音」。需要 Windows 已装兼容的中文语音。想让回复也朗读，请打开「回复时开口」。
-
-小星等 Qwen 音色在同一页按需安装。首次需下载约 8 GB，建议预留 18 GB，需要合适的 NVIDIA 显卡与驱动。详见[语音设置](VOICE.md)。桌宠基础功能无需下载这些模型。
-
-## 连接、隐私和卸载
-
-| 在 DSH 中输入 | 作用 |
+| DSH 命令 | 操作 |
 | --- | --- |
-| `/so1mate setup` | 调出首次安装或打开窗口。已经授权时直接打开桌宠 |
-| `/so1mate status` | 查看本机连接与对话授权范围 |
-| `/so1mate start` | 打开已授权的桌宠 |
-| `/so1mate revoke` | 撤销启动、连接和对话授权 |
+| /so1mate setup | 打开安装向导 |
+| /so1mate update | 手动更新轻量版桌宠 |
+| /so1mate rollback | 回退上一版或恢复新版 |
+| /so1mate status | 查看连接与授权状态 |
+| /so1mate start | 启动已授权的桌宠 |
+| /so1mate revoke | 撤销启动、连接和对话授权 |
 
-- 连接后复用 DSH 的默认模型，不需要再填密钥或启动第二套 DSH。角色专属会话向模型发送本次对话和必要的角色设定、情绪、动作和表情候选。联网模式会向对应服务发送查询词和网页地址。会话清单需另外选择。DSH 的审批继续生效。不要输入敏感资料。
-- 已授权时随 DSH 启动。手动退出桌宠后，同一次运行不会反复拉起。断开、撤权或关闭 DSH 后会放弃当前模型会话。桌宠的本地档案与模型会话分开保存。
-- 卸载前先撤权并退出桌宠，再在 DSH 插件管理器移除整个组合包。卸载会保留程序和角色档案。自动安装的位置为 `%LOCALAPPDATA%\So1Lab\DshCompanion\apps\0.5.0`，同级的 `DshCompanionData\Vault` 是本地档案。已有手动安装版请保留原目录和同级档案。更新插件后按提示重新确认授权。
-- 需要查错时先查看连接状态。已连接却没有回复，请检查 DSH 默认模型、服务和额度。网页查询还需要 DSH 的搜索和读取服务。发现程序缺失或校验失败时，退出桌宠，备份原版本目录和档案，移走受损版本目录，撤权后重新运行安装向导。
+## 两个版本共用语音
 
-## 许可
+小星等本地声线按需安装。新安装的 Qwen 资源默认保存在 %LOCALAPPDATA%\So1Lab\So1Mate\Voice\Qwen，可供独立版与 DSH 版使用。旧自动安装目录中的有效资源会优先尝试复用。若已有其他位置的资源，在语音输出页选择已有语音根目录并确认，重启两版后分别试听。不要直接移动或删除旧文件。硬件和下载量见[语音使用说明](VOICE.md)。
 
-本仓库的插件与安装向导代码采用 [Apache-2.0](LICENSE)，保留 [NOTICE](NOTICE)。轻量版桌宠中的宿主、官方 Core 二进制、角色和第三方组件分别遵循 ZIP 内的许可与署名。请勿单独分发角色素材。历史办公插件保留在 [v0.3.0](https://github.com/so1lab/dsh-so1mate/releases/tag/v0.3.0)。
+## 隐私与卸载
 
-For Windows x64, download the .tgz and install its local file in DSH Desktop, approve the companion download in the setup window and allow chat under AI & Connection. Run `/so1mate setup` to reopen the wizard. Local speech is optional.
+插件复用 DSH 的默认模型与权限检查，无需另填密钥。对话会向模型发送本轮内容和必要的角色设定、情绪、动作和表情候选，可能消耗模型额度。联网查询会向相应服务发送搜索词、网页地址等信息。请勿输入敏感资料。无法回复时请先检查授权、默认模型与服务额度，网页查询另需 DSH 搜索和读取服务可用。
 
+卸载前请撤销授权并退出桌宠，再从 DSH 插件管理器移除插件。插件卸载会保留另行安装的程序与角色档案。手动处理旧版本前请备份档案。
+
+插件代码采用 [Apache-2.0](LICENSE)，请保留 [NOTICE](NOTICE)。桌宠、官方 Core、角色与第三方组件分别遵循运行包内的许可和署名。请勿单独分发角色素材。

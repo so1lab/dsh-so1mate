@@ -17,7 +17,7 @@ const assets = ['So1Mate.exe','UnityPlayer.dll','So1MateCore.exe','So1MateManage
 function json(path, limit = 8192) {
   try {
     const stat = lstatSync(path)
-    if (stat.isFile() && stat.size <= limit) return JSON.parse(readFileSync(path, 'utf8'))
+    if (stat.isFile() && stat.size <= limit) return JSON.parse(readFileSync(path, 'utf8').replace(/^\uFEFF/, ''))
   } catch {}
 }
 function alive(pid) {
@@ -59,6 +59,28 @@ function checkedPlayer({app, build}) {
   }
   return join(app, 'So1Mate.exe')
 }
+// active.json is only a veto, never a source of launch permission. The expected
+// path and digest must come from a pinned installer's receipt or a user's grant.
+function matchesActive(apps, expected) {
+  try {
+    const active = json(join(apps,'active.json'), 1048576)
+    return lstatSync(apps).isDirectory() && validBuild(active) && active.build === expected.build &&
+      typeof expected.app === 'string' && expected.app.toUpperCase() === join(apps,active.version).toUpperCase()
+  } catch { return false }
+}
+function validBuild(receipt) {
+  return !!receipt && typeof receipt.version === 'string' && /^\d{1,10}\.\d{1,10}\.\d{1,10}$/.test(receipt.version) &&
+    typeof receipt.build === 'string' && /^[a-f0-9]{64}$/.test(receipt.build)
+}
+function setupReceipt(text, apps) {
+  const line = text.replace(/^\uFEFF/, '').replace(/\r?\n$/, '')
+  if (!line || /[\r\n]/.test(line)) throw new Error('receipt')
+  const receipt = JSON.parse(line)
+  if (!validBuild(receipt)) throw new Error('receipt')
+  const target = {app:join(apps,receipt.version),build:receipt.build}
+  if (!matchesActive(apps,target) || !checkedPlayer(target)) throw new Error('player')
+  return target
+}
 function playerEnvironment() {
   // Avoid passing host settings, tokens, debug options or a test profile to the player.
   const vars = ['SystemRoot','WINDIR','SystemDrive','USERPROFILE','LOCALAPPDATA','APPDATA','ProgramData',
@@ -78,8 +100,10 @@ export function desktopLink(ctx, open) {
   const player = join(dir,'player.json'), launching = join(dir,'launching.json')
   const session = token()
   const clients = new Set()
-  // Only the public build carries a release-pinned setup. The local bridge stays offline.
+  // D8 pins a single build. Protocol 1 pins the updater, independently of the player.
   const setup = json(fileURLToPath(new URL('../package.json', import.meta.url)))?.so1mate?.setup
+  const managed = setup?.protocol === 1
+  const apps = join(dir,'..','apps')
   const welcome = join(dir,'welcome.json')
   let wizard, generation = 0
   let install, server, chat, started, disposed = false, online, fault
@@ -88,9 +112,13 @@ export function desktopLink(ctx, open) {
     return !disposed && started && current?.session === session && current.pid === process.pid &&
       current.install === install && current.version === 1
   }
-  const allowed = () => {
+  const ownGrant = () => {
     const g = json(grant)
     if (g?.version === 1 && g.install === install && /^[0-9a-f]{32}$/.test(g.id)) return g
+  }
+  const allowed = () => {
+    const g = ownGrant()
+    if (g && (!managed || matchesActive(apps,g))) return g
   }
   function validLease(lease) {
     const g = allowed(), p = json(player)
@@ -101,7 +129,10 @@ export function desktopLink(ctx, open) {
   }
   function status() {
     if (!owner()) return fault || '桌面连接尚未就绪。'
-    if (wizard) return '请在「安装守一桌伴」窗口中继续。可在此窗口取消。'
+    if (wizard) return managed ? '请在「守一桌伴 · DSH 轻量版」窗口确认或取消操作。'
+      : '请在「安装守一桌伴」窗口中继续。可在此窗口取消。'
+    if (managed && !existsSync(join(apps,'active.json')) && alive(json(player)?.pid))
+      return '请先退出当前轻量版桌宠，再输入 /so1mate setup 打开新版安装向导。'
     if (!allowed()) return (setup && !alive(json(player)?.pid))
       ? (fault || '输入 /so1mate setup 安装或打开桌宠，在「管理 → AI 与连接」确认对话。')
       : '请打开轻量版，在「管理 → AI 与连接」核对并授权。'
@@ -117,13 +148,14 @@ export function desktopLink(ctx, open) {
   // The player still owns the grant, including permission to start again next time.
   function launch(first) {
     const g = first || allowed()
-    if (!owner() || !g || !enabled(profile)) return status()
+    if (!owner() || !g || wizard || !enabled(profile)) return status()
     if (alive(json(player)?.pid)) return status()
     if (alive(json(launching)?.pid)) return '桌宠正在启动，无需重复打开。'
     try {
       const exe = checkedPlayer(g)
       if (!exe) throw new Error('package')
       if (!owner() || (first ? !!allowed() : allowed()?.id !== g.id) || !enabled(profile) ||
+          (managed && !matchesActive(apps,g)) ||
           alive(json(player)?.pid) || alive(json(launching)?.pid)) return status()
       const child = spawn(exe, first ? ['--manage'] : [], { cwd:g.app, env:playerEnvironment(), shell:false, detached:true, stdio:'ignore' })
       child.on('error', () => { fault = '轻量版启动失败，请手动打开。' })
@@ -136,31 +168,56 @@ export function desktopLink(ctx, open) {
       return fault = '运行包缺失或已变化，请手动打开正确的轻量版，撤销旧授权并重新确认。'
     }
   }
-  function offerSetup(automatic) {
-    if (!setup || !owner() || !enabled(profile) || wizard || alive(json(player)?.pid) ||
-        alive(json(launching)?.pid)) return status()
-    if (allowed()) return launch()
+  function offerSetup(automatic, action='setup') {
+    if (!setup || !owner() || !enabled(profile) || wizard) return status()
+    if (alive(json(player)?.pid) || alive(json(launching)?.pid))
+      return managed && !automatic ? '请先退出轻量版桌宠，再重试此命令。' : status()
+    if (!managed && allowed()) return launch()
     if (process.arch !== 'x64') return fault = '此版本需要 Windows x64 桌面版 DSH。'
-    if (automatic && (existsSync(welcome) || existsSync(grant))) return status()
+    // D8 recorded a fixed version. Offer the managed installer exactly once even
+    // if a previous plugin left its welcome or grant. Never auto-open after cancel.
+    if (automatic && (managed
+      ? json(welcome)?.protocol === setup.protocol || existsSync(join(apps,'active.json'))
+      : existsSync(welcome) || existsSync(grant))) return status()
     try {
       const path = fileURLToPath(new URL('../bin/So1MateSetup.exe', import.meta.url))
       if (!lstatSync(path).isFile() || hash(readFileSync(path)) !== setup.sha256 ||
-          !/^[0-9]+\.[0-9]+\.[0-9]+$/.test(setup.version)) throw new Error('setup')
+          (!managed && (setup.protocol != null || !validBuild(setup)))) throw new Error('setup')
       const current = ++generation
-      const child = wizard = spawn(path, [], {cwd:dir,env:playerEnvironment(),shell:false,stdio:'ignore'})
+      const previous = JSON.stringify(json(grant))
+      const approved = managed && allowed()
+      const args = managed ? ['--channel','lite','--action',action] : []
+      const child = wizard = spawn(path, args, {cwd:dir,env:playerEnvironment(),shell:false,
+        stdio:managed ? ['ignore','pipe','ignore'] : 'ignore'})
+      let output = '', failed = false
+      if (managed) {
+        child.stdout.on('data', bytes => {
+          if (output.length + bytes.length > 4096) failed = true
+          else if (!failed) output += bytes.toString('utf8')
+        })
+        child.stdout.on('error', () => { failed = true })
+      }
       const done = code => {
         if (current !== generation || wizard !== child) return
         wizard = null
         try {
-          if (!owner() || !enabled(profile) || allowed() || installation(profile) !== install) return
-          if (code === 0) launch({app:join(dir,'..','apps',setup.version),build:setup.build})
-          else if (code !== 2) fault = '安装未完成，输入 /so1mate setup 重试。'
-        } catch { fault = '安装状态已变化，请重新启动 DSH。' }
+          if (!owner() || !enabled(profile) || installation(profile) !== install ||
+              previous !== JSON.stringify(json(grant))) return
+          if (code === 2) return
+          if (code !== 0 || failed) throw new Error('setup')
+          const target = managed ? setupReceipt(output,apps) : {app:join(apps,setup.version),build:setup.build}
+          // Opening the same verified player preserves existing consent. A grant
+          // that was stale when the wizard opened cannot become valid by switching.
+          if (approved && approved.build === target.build && approved.app.toUpperCase() === target.app.toUpperCase() &&
+              allowed()?.id === approved.id) return launch()
+          if (managed && ownGrant()) remove(grant)
+          launch(target)
+        } catch { fault = '安装或校验未完成，输入 /so1mate setup 重试。' }
       }
       child.once('error', () => done(1))
       child.once('close', done)
       if (!child.pid) return '安装窗口未能打开，请检查插件安装。'
-      save(welcome, {version:setup.version})
+      save(welcome, managed ? {protocol:setup.protocol} : {version:setup.version})
       fault = null
       return status()
     } catch { return fault = '安装程序缺失或校验失败，请重新安装官方插件。' }
@@ -254,16 +311,18 @@ export function desktopLink(ctx, open) {
   ctx.inject(['commands'], scope => {
     scope.commands.register({
       name:'so1mate', description:'守一桌伴的连接与聊天授权状态、启动与撤权', recordInput:false,
-      input:{hint:setup ? 'setup | status | start | revoke' : 'status | start | revoke'},
+      input:{hint:managed ? 'setup | update | rollback | status | start | revoke' :
+        setup ? 'setup | status | start | revoke' : 'status | start | revoke'},
       handler:async ({rawInput}) => {
         const cmd = rawInput.trim()
         let text
         if (cmd === 'setup' && setup) text = offerSetup(false)
+        else if (managed && (cmd === 'update' || cmd === 'rollback')) text = offerSetup(false,cmd)
         else if (cmd === 'start') text = launch()
         else if (cmd === 'revoke' && owner()) {
           try {
             stopSetup()
-            if (allowed()) remove(grant)
+            if (ownGrant()) remove(grant)
             chat?.reset()
             for (const socket of clients) socket.destroy()
             text = '此插件的启动、连接和对话授权已撤销。桌宠仍可本地使用。'
@@ -285,7 +344,7 @@ export function desktopLink(ctx, open) {
     try {
       if (json(endpoint)?.session === session) remove(endpoint)
       // A host shutdown keeps the installed bundle selected. A disable or removal does not.
-      if (install && !enabled(profile) && allowed()) remove(grant)
+      if (install && !enabled(profile) && ownGrant()) remove(grant)
     } catch {}
   })
 }
