@@ -1,44 +1,56 @@
-# dsh-so1mate · 守一桌伴 × DeepSeek Harness
+# 守一桌伴 · So1Mate for DeepSeek Harness
 
-在 DSH 里让大肥鱼来问你选哪一版，也可以直接在桌面聊天里把一段文字交给 DSH，收到稿子后再改。
+把正在用的 DSH 模型接到 Windows 桌面上的 3D 角色。聊一件今天的小事，看看她的表情和动作，或者让她帮你查一查周末的天气。桌宠使用自己的角色会话，不会带入你的工作聊天。
 
-[下载插件](https://github.com/so1lab/dsh-so1mate/releases/latest/download/dsh-so1mate.zip) · [下载 Windows 桌伴](https://github.com/so1lab/So1Mate/releases/latest) · [安装与配对教程](https://github.com/so1lab/dsh-so1mate/blob/main/GUIDE.zh.md)
+**Windows x64 · DeepSeek Harness 桌面版 · 已验证 0.4.0-rc.2**
 
-| 想做什么 | 在哪里说 | 试着这样说 |
-| --- | --- | --- |
-| 桌面二选一 | DSH | 用守一桌伴问我，周末去书店还是公园，等我选完再安排。 |
-| 任务结束后提醒 | DSH | 把刚才的结论用守一桌伴发一条简报。 |
-| 委派文字任务 | 守一桌伴 | 交给 DSH，写两句话邀请大家周六上午十点来读书会。 |
-| 接着改旧稿 | 守一桌伴 | 把读书会邀请改到周日，语气轻松点，时间不变。 |
+## 安装并开始对话
 
-## 第一次连接
+1. 在 DSH 桌面版打开「插件 → 添加插件」，粘贴下方整行地址，确认安装并启用。如果 DSH 提示重启，请完全退出再打开。旧办公版也叫 `dsh-so1mate`，已装旧版时请先保留原包、移除旧插件，再安装新版。两版的授权各自独立。
 
-使用同一台 Windows x64 电脑和同一登录用户。建议搭配守一桌伴 **0.8.26 或更高版本**、桌伴内置的 DeepSeek Harness 连接包 **1.1.0** 和此插件 **0.3.0**。只用桌伴可以跳过整个插件。
+   ```text
+   https://github.com/so1lab/dsh-so1mate/releases/download/v0.5.0/dsh-so1mate-0.5.0.tgz
+   ```
 
-1. 解压插件，在 DSH 的插件管理中添加包含 `package.json` 的本地目录，启用并按提示重启。
-2. 右键桌伴，进入「管理 → 能力与扩展 → 扩展管理 → 浏览扩展」，安装 DeepSeek Harness。启用并打开「自动回应」，点「配对 DSH」。
-3. 在 DSH 新建一个空白会话，说「请把这个会话连接到守一桌伴」，确认关联。看到「已连接」后，用表格第一行试一次。
+2. 在首次出现的「安装守一桌伴」窗口点 **下载并打开桌宠**。约 256 MiB，预留 1.5 GB。安装程序从本项目的 GitHub Release 下载并核对 SHA-256，打开桌宠和管理页。关掉过窗口或没有看到时，在 DSH 输入 `/so1mate setup`。如果已有轻量版正在运行，请直接进行下一步。
+3. 在桌宠的「管理 → AI 与连接」核对本机 DSH，选择对话能力，点 **允许连接并对话**。右键桌宠可再次打开管理。只选「允许此 DSH 连接」仅授权启动与连接。默认允许网页搜索和读取，可以选「仅对话」。
+4. 在桌宠聊天框说「给我的薄荷取两个名字」，再问「你更喜欢第二个吗？」。需要 DSH 中已可用的默认模型。模型和搜索服务可能计费，安装和试听不调用模型。
 
-从桌伴主动委派还需在「AI 与连接」配置并开启 DeepSeek 对话。默认发送前会展示内容，请先核对。插件只负责本机通信和安装引导，桌伴、DSH 和模型服务需要分别准备。
+[直接下载插件 .tgz](https://github.com/so1lab/dsh-so1mate/releases/download/v0.5.0/dsh-so1mate-0.5.0.tgz) · [桌宠 ZIP](https://github.com/so1lab/dsh-so1mate/releases/download/v0.5.0/So1Mate-Desktop-0.5.0-win-x64.zip) · [发行说明与校验值](https://github.com/so1lab/dsh-so1mate/releases/tag/v0.5.0)
 
-## 数据与权限
+如果下载慢，可把两个文件提前下载到本机。DSH 添加插件时填 `.tgz` 的完整路径，安装窗口中点「选择本地 ZIP」并选择原始压缩包。请保留本地安装来源。公司策略限制执行时请联系设备管理员。
 
-同一时间只关联一个会话。选择会回到发起提问的 DSH 会话，委派文字、选定稿件与修改意见可进入该会话使用的模型服务。桌面气泡适合显示可公开的短内容。请勿把密码、配对文件或私人资料发给插件。
+## 在「发现」里搜索
 
-- 选择“跳过”、超时或中断都不会替你选。文件、命令等操作仍由 DSH 自己审批。
-- 结束提醒仅表示一轮结束。程序是否实际修改成功，请看 DSH 的执行记录。
-- 在原会话说「断开与守一桌伴的连接」即可换会话。需要让旧凭据失效时，在桌伴扩展管理里点「撤销配对」。
+使用支持自定义索引的 DSH 版本。在实验性插件中启用「自定义插件索引」，按提示重启，进入「插件 → 发现 → 添加索引源」，填入下面的地址。搜索「守一桌伴」「3D 桌宠」或「So1Mate」，选择 0.5.0。此方式需要可用的 Git 和 GitHub 连接。[DSH 自定义插件索引说明](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/plugin-market.zh.md)
 
-## 开发者
+```text
+https://raw.githubusercontent.com/so1lab/dsh-so1mate/main/index.json
+```
 
-本插件为独立 ESM 组合包，使用 DSH 自带 Node 运行时。无需安装第三方运行库。开发测试使用 Node 22 或以上，在包的源码目录执行 `node --test`。插件清单通过 `dsh.bundle` 加载 `cordis.patch.yml`。工具为 `so1mate_setup`、`so1mate_link` 和关联会话限定的 `so1mate_ask`、`so1mate_report`。仅在用户明确要求时才应调用回信工具，每轮最多提交一次 64 字的公开摘要。插件没有读取整轮对话来判定意图，发送前是否符合用户要求由 DSH 的工具决策负责。
+## 让她开口
 
-默认只在手动关联且获得单次确认后监听一个会话。独立自动化测试可在启动 DSH 前显式指定 `SO1MATE_DSH_SESSION` 和 `SO1MATE_DSH_PAIRING`，限定特定会话 ID 和本机配对文件路径。不要把这些值作为模型工具参数。DSH 尚在预览期，插件升级前请验证会话事件、工具和审批服务兼容性。
+在「管理 → 能力与扩展 → 语音交互 → 语音输出」先选 **Windows 系统声音 · 本机中文**，点「试听声音」。需要 Windows 已装兼容的中文语音。想让回复也朗读，请打开「回复时开口」。
 
-委派还需桌伴同时声明 `agent-task-v1` 功能、`agent.delegate` 权限，以及 DSH 运行时提供 `Agent.followup` 和 `agent.ctx.tools.guard`。插件约每 1.1 秒向桌伴报告是否空闲。转发使用同一会话的消息 ID、收件箱领取记录和轮次边界匹配，结果通过 `agent.task.result` 回执关联。忙碌时不会向正在回答的轮次插话。超时或连接中断后不自动重新发起同一条指令。待执行工作和实际会话状态请在 DSH 查看。
+小星等 Qwen 音色在同一页按需安装。首次需下载约 8 GB，建议预留 18 GB，需要合适的 NVIDIA 显卡与驱动。详见[语音设置](VOICE.md)。桌宠基础功能无需下载这些模型。
 
-[宿主协议和权限说明](https://github.com/so1lab/So1Mate/blob/main/UnityProject/PluginSdk/DSH.md) · [反馈问题](https://github.com/so1lab/dsh-so1mate/issues)
+## 连接、隐私和卸载
+
+| 在 DSH 中输入 | 作用 |
+| --- | --- |
+| `/so1mate setup` | 调出首次安装或打开窗口。已经授权时直接打开桌宠 |
+| `/so1mate status` | 查看本机连接与对话授权范围 |
+| `/so1mate start` | 打开已授权的桌宠 |
+| `/so1mate revoke` | 撤销启动、连接和对话授权 |
+
+- 连接后复用 DSH 的默认模型，不需要再填密钥或启动第二套 DSH。角色专属会话向模型发送本次对话和必要的角色设定、情绪、动作和表情候选。联网模式会向对应服务发送查询词和网页地址。会话清单需另外选择。DSH 的审批继续生效。不要输入敏感资料。
+- 已授权时随 DSH 启动。手动退出桌宠后，同一次运行不会反复拉起。断开、撤权或关闭 DSH 后会放弃当前模型会话。桌宠的本地档案与模型会话分开保存。
+- 卸载前先撤权并退出桌宠，再在 DSH 插件管理器移除整个组合包。卸载会保留程序和角色档案。自动安装的位置为 `%LOCALAPPDATA%\So1Lab\DshCompanion\apps\0.5.0`，同级的 `DshCompanionData\Vault` 是本地档案。已有手动安装版请保留原目录和同级档案。更新插件后按提示重新确认授权。
+- 需要查错时先查看连接状态。已连接却没有回复，请检查 DSH 默认模型、服务和额度。网页查询还需要 DSH 的搜索和读取服务。发现程序缺失或校验失败时，退出桌宠，备份原版本目录和档案，移走受损版本目录，撤权后重新运行安装向导。
 
 ## 许可
 
-本仓库的通信插件采用 [Apache-2.0](LICENSE)。插件通过 GitHub 分发，`private: true` 用于防止误发到 npm。守一桌伴宿主、官方核心、模型资源和 DeepSeek Harness 各自适用其原有条款。本仓库不包含这些程序或资源。
+本仓库的插件与安装向导代码采用 [Apache-2.0](LICENSE)，保留 [NOTICE](NOTICE)。轻量版桌宠中的宿主、官方 Core 二进制、角色和第三方组件分别遵循 ZIP 内的许可与署名。请勿单独分发角色素材。历史办公插件保留在 [v0.3.0](https://github.com/so1lab/dsh-so1mate/releases/tag/v0.3.0)。
+
+For Windows x64, install the linked plugin in DSH Desktop, approve the companion download in the setup window and allow chat under AI & Connection. Run `/so1mate setup` to reopen the wizard. Local speech is optional.
+
