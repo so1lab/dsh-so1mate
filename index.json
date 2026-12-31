@@ -1,0 +1,95 @@
+{
+  "format": 1,
+  "title": {
+    "en": "So1Mate for DSH",
+    "zh": "守一桌伴 · DSH 插件"
+  },
+  "metadata": {
+    "categories": {
+      "companion": {
+        "title": {
+          "en": "Desktop companions",
+          "zh": "桌面陪伴"
+        }
+      }
+    },
+    "labels": {
+      "windows": {
+        "title": {
+          "en": "Windows x64",
+          "zh": "Windows x64"
+        }
+      },
+      "chat": {
+        "title": {
+          "en": "Chat",
+          "zh": "对话"
+        }
+      },
+      "voice": {
+        "title": {
+          "en": "Speech",
+          "zh": "语音"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-so1mate",
+      "title": {
+        "en": "So1Mate 3D desktop pet",
+        "zh": "守一桌伴 · So1Mate 3D 桌宠"
+      },
+      "description": {
+        "en": "Chat with a 3D companion on Windows x64 using your DSH model. Approve the connection in So1Mate to enable chat and web lookup. Voice packs are optional.",
+        "zh": "在 Windows x64 桌面和 3D 角色聊天。通过守一桌伴授权后，角色可用你的 DSH 模型对话、联网查询，还可选装语音包。"
+      },
+      "author": "so1lab",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIzMSIgZmlsbD0iIzEwNTg0ZiIvPgogIDxwYXRoIGZpbGw9IiNmZmNhODUiIGQ9Ik0zNyA1NSAxNiA0M3EtNy0zLTYgNWw2IDE5LTYgMjBxLTEgNyA2IDRsMjItMTN6Ii8+CiAgPHBhdGggZmlsbD0iI2ZmZjRkYyIgZD0iTTI5IDY4UTM3IDM4IDcwIDM2cTM0IDAgNDUgMzItMTEgMjktNDUgMjktMzEgMC00MS0yOVoiLz4KICA8Y2lyY2xlIGN4PSI4NyIgY3k9IjYyIiByPSI2IiBmaWxsPSIjMTA1ODRmIi8+CiAgPHBhdGggZD0iTTgzIDc2cTggOCAxNi0xIiBzdHJva2U9IiMxMDU4NGYiIHN0cm9rZS13aWR0aD0iNCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTUwIDY1cTE3IDEgMTcgMTQtMTYgNC0xNy0xNCIgZmlsbD0iI2ZmOTQ2YiIvPgogIDxwYXRoIGZpbGw9IiNmZmNhODUiIGQ9Im00NCAxNSA0IDEwIDExIDQtMTEgNC00IDEwLTQtMTAtMTEtNCAxMS00WiIvPgogIDxjaXJjbGUgY3g9IjEwNSIgY3k9IjMwIiByPSI2IiBmaWxsPSIjOGNkY2NiIi8+Cjwvc3ZnPgoK",
+      "homepage": "https://github.com/so1lab/dsh-so1mate",
+      "repository": {
+        "url": "https://github.com/so1lab/dsh-so1mate"
+      },
+      "metadata": {
+        "category": "companion",
+        "labels": [
+          "windows",
+          "chat",
+          "voice"
+        ],
+        "keywords": [
+          "dsh-plugin",
+          "So1Mate",
+          "DeepSeek Harness",
+          "desktop pet",
+          "AI companion",
+          "TTS",
+          "守一",
+          "守一桌伴",
+          "桌宠",
+          "3D桌宠",
+          "桌面宠物",
+          "AI陪伴",
+          "聊天",
+          "联网搜索",
+          "语音播报"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.5.0",
+          "publishTimestamp": 1798708953,
+          "engines": {
+            "dsh": "0.4.0-rc.2"
+          },
+          "source": {
+            "type": "git",
+            "url": "https://github.com/so1lab/dsh-so1mate",
+            "commit": "4e8bb952878443987f0e25e449b8f1216f4ab3b2"
+          }
+        }
+      ]
+    }
+  ]
+}
