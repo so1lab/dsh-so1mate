@@ -4,19 +4,19 @@
 
 ## 下载 Windows 版
 
-- [DSH 插件 0.6.1](https://github.com/so1lab/dsh-so1mate/releases/download/v0.6.1/dsh-so1mate-0.6.1.tgz) · [DSH 版播放器 ZIP](https://github.com/so1lab/dsh-so1mate/releases/download/players-1.1.1/So1Mate-Desktop-1.1.1-win-x64.zip)
-- [独立版安装器](https://github.com/so1lab/dsh-so1mate/releases/download/windows-stable/So1MateSetup.exe) · [独立版播放器 ZIP](https://github.com/so1lab/dsh-so1mate/releases/download/players-1.1.1/So1Mate-Standalone-1.1.1-win-x64.zip)
+- [DSH 插件 0.6.1](https://github.com/so1lab/dsh-so1mate/releases/download/v0.6.1/dsh-so1mate-0.6.1.tgz) · [DSH 版播放器 ZIP](https://github.com/so1lab/dsh-so1mate/releases/download/players-1.1.2/So1Mate-Desktop-1.1.2-win-x64.zip)
+- [独立版安装器](https://github.com/so1lab/dsh-so1mate/releases/download/windows-stable/So1MateSetup.exe) · [独立版播放器 ZIP](https://github.com/so1lab/dsh-so1mate/releases/download/players-1.1.2/So1Mate-Standalone-1.1.2-win-x64.zip)
 - [DSH 插件索引](https://raw.githubusercontent.com/so1lab/dsh-so1mate/main/index.json)
 
-联网安装只需上面的插件或安装器。离线安装另存[签名清单](https://github.com/so1lab/dsh-so1mate/releases/download/players-1.1.1/So1Mate-Windows.json)和对应播放器 ZIP 到同一文件夹，保留原文件名，在向导中选择本地清单。
+联网安装只需上面的插件或安装器。离线安装另存[签名清单](https://github.com/so1lab/dsh-so1mate/releases/download/players-1.1.2/So1Mate-Windows.json)和对应播放器 ZIP 到同一文件夹，保留原文件名，在向导中选择本地清单。
 
-播放器 1.1.1。独立版安装器可在开始菜单添加「守一桌伴 · 独立版」和「守一桌伴 · 版本管理」。DSH 用户请选择插件入口。两个版本可以共用本地语音包，各自保留档案。运行包分开授权，详见各包许可证与署名。更新器核验发行清单和 ZIP 摘要。Windows 安装器没有 Authenticode 签名，请核对发布来源和校验值。
+播放器 1.1.2 改善退出时的日记保存，并支持当前档案中 SQLite 未完成事务的恢复。独立版安装器可在开始菜单添加「守一桌伴 · 独立版」和「守一桌伴 · 版本管理」。DSH 用户请选择插件入口。两个版本可以共用本地语音包，各自保留档案。运行包分开授权，详见各包许可证与署名。更新器核验发行清单和 ZIP 摘要。Windows 安装器没有 Authenticode 签名，请核对发布来源和校验值。
 
 已有 0.5.0 插件的用户请先退出桌宠，升级 **DSH 插件本身** 至 0.6.1。原 Git 索引用户可在发现页检查更新。若同名插件无法更新，保留原程序、档案和旧包，仅移除旧插件后再添加新版。重启 DSH，未出现引导可输入 `/so1mate setup`。`/so1mate update` 用于升级桌宠播放器，需先装上新插件。若提示已是当前版本，点「打开当前版本」继续。切换后在「AI 与连接」确认权限。
 
 ## 第一次安装
 
-1. 在 DSH 桌面版的「插件 → 添加插件」中粘贴 dsh-so1mate-0.6.1.tgz 的完整本地路径或发行链接，安装并启用。按提示重启 DSH。请保留 TGZ 文件。旧办公插件与本插件同名，需先备份并移除旧插件。
+1. 在 DSH 桌面版的「插件 → 添加插件」中粘贴 dsh-so1mate-0.6.1.tgz 的完整本地路径或发行链接，安装并启用。按提示重启 DSH。请保留 TGZ 文件。使用 0.5.0 桌宠插件时可直接添加新版 TGZ，重启后按提示更新桌宠，切换后重新授权。旧办公插件与本插件同名，需先备份并移除旧插件。
 2. 首次启用时，插件会打开一次「守一桌伴 · DSH 轻量版」向导。联网安装请选择「在线安装」，核对版本、下载量和位置再确认。离线安装请先解压外层合集，保持签名清单 So1Mate-Windows.json 与播放器 ZIP 在同一目录，保留内部 ZIP。向导未找到清单时，选择本地安装并指定清单。关闭向导后不会反复弹出，需要时输入 **/so1mate setup**。
 3. 桌宠打开后，在「管理 → AI 与连接」确认启动、连接和对话权限。可选择仅对话、联网查询，或额外允许维护当前会话清单。已授权时下次启动 DSH 会自动打开对应的桌宠。手动退出后不会反复启动。
 4. 和角色打个招呼。需要朗读时，在「管理 → 能力与扩展 → 语音交互 → 语音输出」里试听电脑已有的中文系统声音。
